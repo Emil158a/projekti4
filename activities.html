@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pick ideas — Idea for Today</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filter and pick up to 12 ideas at once with keyword search and a local quick category.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main menu">
+    <a class="brand" href="index.html">Idea for Today</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <ul id="nav-menu" class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="activities.html" aria-current="page">Pick ideas</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="btn tiny" id="themeToggle" aria-label="Toggle theme">Theme</button>
+  </nav>
+</header>
+
+<main class="container">
+  <h1>Build your list</h1>
+  <form id="filters" class="card form-grid" aria-describedby="filterHelp">
+    <p id="filterHelp" class="muted">Filters are optional. Press “Pick” — you’ll get multiple ideas at once.</p>
+
+    <label for="type">Type</label>
+    <select id="type" name="type">
+      <option value="">(any)</option>
+      <option>education</option>
+      <option>recreational</option>
+      <option>social</option>
+      <option>diy</option>
+      <option>charity</option>
+      <option>cooking</option>
+      <option>relaxation</option>
+      <option>music</option>
+      <option>busywork</option>
+      <option value="quick">quick (local)</option>
+    </select>
+
+    <label for="participants">Participants</label>
+    <input id="participants" type="number" min="1" max="8" placeholder="1">
+
+    <label for="minprice">Budget (min)</label>
+    <input id="minprice" type="range" min="0" max="1" step="0.1" value="0">
+    <output for="minprice" id="minpriceOut">0</output>
+
+    <label for="maxprice">Budget (max)</label>
+    <input id="maxprice" type="range" min="0" max="1" step="0.1" value="0.5">
+    <output for="maxprice" id="maxpriceOut">0.5</output>
+
+    <label for="minaccessibility">Ease (min)</label>
+    <input id="minaccessibility" type="range" min="0" max="1" step="0.1" value="0">
+    <output for="minaccessibility" id="minaccessibilityOut">0</output>
+
+    <label for="maxaccessibility">Ease (max)</label>
+    <input id="maxaccessibility" type="range" min="0" max="1" step="0.1" value="1">
+    <output for="maxaccessibility" id="maxaccessibilityOut">1</output>
+
+    <label for="keyword">Keyword</label>
+    <input id="keyword" type="text" placeholder="e.g. music, cook, walk">
+
+    <label for="count">How many?</label>
+    <input id="count" type="number" min="1" max="12" value="8">
+
+    <div class="form-actions">
+      <button class="btn primary" id="searchBtn" type="submit">Pick</button>
+      <button class="btn" id="clearBtn" type="button">Clear</button>
+    </div>
+  </form>
+
+  <section aria-live="polite" id="results" class="results-grid"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container small">
+    <p>&copy; 2025. Author: Emil Tokranov.</p>
+  </div>
+</footer>
+</body>
+</html>

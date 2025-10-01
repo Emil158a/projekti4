@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Idea for Today — clean blue</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Idea suggester with API + offline fallback, favorites, stats and a light blue theme.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main menu">
+    <a class="brand" href="index.html">Idea for Today</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <ul id="nav-menu" class="nav-menu">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="activities.html">Pick ideas</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="btn tiny" id="themeToggle" aria-label="Toggle theme">Theme</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Idea for Today</h1>
+    <p>Click to get a useful, real-world idea. If the API is slow, you'll still get a local suggestion.</p>
+    <div class="actions">
+      <button id="randomBtn" class="btn primary">Get an idea</button>
+    </div>
+    <div id="activityCard" class="card" aria-live="polite" aria-busy="false">
+      <p class="muted">Press “Get an idea”.</p>
+    </div>
+    <div class="card actions-row">
+      <button class="btn" id="saveFav">Save to favorites</button>
+      <button class="btn" id="copyIdea">Copy</button>
+      <button class="btn" id="shareIdea">Share</button>
+    </div>
+  </section>
+
+  <section class="grid-3">
+    <article class="card">
+      <h2>Latest ideas</h2>
+      <ul id="historyList" class="bullet"></ul>
+    </article>
+    <article class="card">
+      <h2>Favorites</h2>
+      <ul id="favList" class="bullet"></ul>
+      <div class="actions-row">
+        <button class="btn tiny" id="clearFav">Clear favorites</button>
+        <button class="btn tiny" id="exportFav">Download favorites (TXT)</button>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Stats</h2>
+      <p id="ideasToday">Ideas generated today: 0</p>
+      <p id="favCount">Favorites saved: 0</p>
+      <div class="actions-row">
+        <button class="btn tiny" id="resetStats">Reset stats</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container small">
+    <p>&copy; 2025. Author: Emil Tokranov.</p>
+  </div>
+</footer>
+</body>
+</html>
